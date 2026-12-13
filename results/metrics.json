@@ -1,0 +1,80 @@
+{
+  "base_model": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+  "base_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+  "evaluator": "google/siglip-base-patch16-224",
+  "evaluator_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+  "config": {
+    "clearml": false,
+    "assets_dir": "assets",
+    "base_path": null,
+    "evaluator_revision": "7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed",
+    "output_dir": "results",
+    "seed": 42,
+    "size": 512,
+    "sample_size": 512,
+    "steps": 1000,
+    "batch_size": 8,
+    "sample_batch": 8,
+    "validate_every": 100,
+    "lr": 5e-05,
+    "rank": 8,
+    "dropout": 0.1,
+    "guidance": 7.5,
+    "ddim_steps": 30,
+    "allow_cpu": false
+  },
+  "best_step": 1000,
+  "trainable_parameters": 1594368,
+  "elapsed_seconds": 665,
+  "device": "NVIDIA A100 80GB PCIe",
+  "torch_version": "2.10.0+cu129",
+  "splits": {
+    "train": 1440,
+    "validation": 64,
+    "test": 64
+  },
+  "scores": {
+    "base": {
+      "prompt_swap": {
+        "images": 32,
+        "mean_cosine": 0.14045877801254392,
+        "mean_margin": 0.08685530466027558,
+        "prompt_preference": 0.96875
+      },
+      "coco_heldout": {
+        "images": 64,
+        "mean_cosine": 0.1251462969230488,
+        "mean_margin": 0.17937645109486766,
+        "prompt_preference": 1.0
+      }
+    },
+    "fine_tuned": {
+      "prompt_swap": {
+        "images": 32,
+        "mean_cosine": 0.13888621190562844,
+        "mean_margin": 0.08848409345955588,
+        "prompt_preference": 1.0
+      },
+      "coco_heldout": {
+        "images": 64,
+        "mean_cosine": 0.12651576596545056,
+        "mean_margin": 0.17829102017276455,
+        "prompt_preference": 1.0
+      }
+    },
+    "empty_prompt": {
+      "prompt_swap": {
+        "images": 32,
+        "mean_cosine": -0.07463959458982572,
+        "mean_margin": 0.0,
+        "prompt_preference": 0.5
+      },
+      "coco_heldout": {
+        "images": 64,
+        "mean_cosine": -0.06173197271345998,
+        "mean_margin": -0.0035562004159146454,
+        "prompt_preference": 0.484375
+      }
+    }
+  }
+}
